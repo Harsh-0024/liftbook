@@ -113,8 +113,8 @@ function bodyweightInput(ctx) {
 function index(ctx) {
   const p = ctx.lb.profile() || {};
   const st = ctx.sync.status();
-  return h('div', { class: 'settings-index' },
-    pageHead('Settings', '', { back: '#/' }),
+  return h('div', {},
+    pageHead('Settings', '', { back: '#/', tab: true }),
     h('a', { class: 'group rowi profile-row', href: '#/settings/profile' },
       avatar(ctx, 'small'),
       h('span', { class: 'main' }, h('span', { class: 'title' }, p.full_name || p.username || 'Your profile'),

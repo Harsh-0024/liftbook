@@ -210,10 +210,11 @@ export function rowItem({ href, onclick, ico, title, desc, value, status, warn =
 }
 
 /** A page heading: an optional back link, the title, one quiet line, and anything for the right. */
-export function pageHead(title, sub = '', { back = null, aside = null } = {}) {
+// tab: the page is also a tab in the wide top bar (Settings, AI coach), where its back arrow hides.
+export function pageHead(title, sub = '', { back = null, aside = null, tab = false } = {}) {
   return h('header', { class: 'page-head' },
     h('div', {},
-      back ? h('a', { class: 'back', href: back, 'aria-label': 'Back' }, icon('back')) : null,
+      back ? h('a', { class: tab ? 'back tab-back' : 'back', href: back, 'aria-label': 'Back' }, icon('back')) : null,
       h('h1', {}, title),
       sub ? h('p', {}, sub) : null),
     aside);
