@@ -932,6 +932,10 @@ details.ex-open .vs { gap: 14px; }
 .cycle a.next small { color: var(--gold-text); }
 .cycle b { display: block; font: 600 1.18rem/1.2 var(--serif); letter-spacing: 0.005em; }
 .cycle .last-done { display: block; margin-top: 4px; font-size: 0.72rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+/* Done dates were the same grey as the many "Not done yet": the few sessions you have done get
+   brighter text and a small gold dot, so the cycle reads at a glance. */
+.cycle .last-done:not(.never) { color: var(--text-2); }
+.cycle .last-done:not(.never)::before { content: ''; display: inline-block; width: 5px; height: 5px; margin-right: 6px; border-radius: 50%; background: var(--gold); vertical-align: 0.12em; }
 .cycle .last-done.never { color: var(--subtle); }
 /* Home's "Up next" names the session in the serif, as the Retrieve tiles do. */
 .rowi.next-row .title { font: 600 1.32rem/1.15 var(--serif); letter-spacing: 0.005em; }
