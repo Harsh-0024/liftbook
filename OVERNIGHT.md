@@ -1546,3 +1546,7 @@ Settings and Stats (headline and end tag agree, tile lines).
 - It is hidden now, as the search's cancel button already was (web/styles.css). Typing still brings up the
   suggestions; Safari never drew the arrow.
 - Checked on desktop against the stand-in server (dark): the arrow is gone. 128 tests pass.
+
+## design/recent-rows-exercise-count
+- What: on Home, Recent rows showed only the session under the title, so a workout with no session ("Push") had a bare one-line row next to two-line ones and read as unfinished. Every row now says how many exercises it had ("Session 3 · 10 exercises", "2 exercises"), like Up next does.
+- Checked in the browser (Home, Recent). sw.js rebuilt, npm test passes.

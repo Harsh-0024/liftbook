@@ -96,8 +96,12 @@ export function homeScreen(ctx) {
       h('div', { class: 'label' }, 'Recent'),
       h('div', { class: 'group' }, recent.map((w) => {
         // "Session 2 - Legs" reads as Legs, with the session underneath (as in All workouts).
+        // Every row gets a second line (a workout with no session read as unfinished): its exercise count.
         const split = splitSessionTitle(w.title);
-        return rowItem({ href: `#/workout/${w.day}`, title: split.title, desc: split.session || undefined, value: softDay(w.day, today), cls: 'w-row' });
+        const n = new Set(w.logs.map((l) => String(l.exercise))).size;
+        const count = n ? `${n} exercise${n === 1 ? '' : 's'}` : '';
+        const desc = [split.session, count].filter(Boolean).join(' · ');
+        return rowItem({ href: `#/workout/${w.day}`, title: split.title, desc: desc || undefined, value: softDay(w.day, today), cls: 'w-row' });
       })),
       h('a', { class: 'see-all', href: '#/history' }, 'See all workouts')) : null,
     // The totals under a label of their own: just under "Last 7 days" and "Recent", "40 workouts"
