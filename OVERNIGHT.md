@@ -1539,3 +1539,10 @@ Settings and Stats (headline and end tag agree, tile lines).
   Settings-only settings-index rule from design/settings-no-back-on-desktop. Phones keep the arrow.
 - Checked on desktop against the stand-in server: neither page shows the arrow (computed display: none).
   128 tests pass.
+
+## design/search-no-list-arrow
+- In Chrome (seen in dark mode on desktop), the Stats exercise search showed a stray "▼" at its right end:
+  Chrome's own dropdown arrow for an input with suggestions (list=).
+- It is hidden now, as the search's cancel button already was (web/styles.css). Typing still brings up the
+  suggestions; Safari never drew the arrow.
+- Checked on desktop against the stand-in server (dark): the arrow is gone. 128 tests pass.
