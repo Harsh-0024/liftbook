@@ -22,7 +22,8 @@ const SECTIONS = [
   ['shortcuts', 'Apple Shortcuts', 'Log and get workouts from Notes on your iPhone'],
   ['feedback', 'Feedback', 'Tell the developer what works for you, what doesn’t, and what you’d like next.'],
   ['sync', 'Sync and data', 'Sync between devices, a backup file and a spreadsheet of everything you logged.'],
-  ['import', 'Bulk import', 'Paste many workout days at once. Each day starts with a date, day first: 03/02 or 3 Feb. Days you’ve already logged are skipped.'],
+  // The same name as the button on a new person's Home.
+  ['import', 'Import workouts', 'Paste many workout days at once. Each day starts with a date, day first: 03/02 or 3 Feb. Days you’ve already logged are skipped.'],
   ['account', 'Email and password', 'Change your email or password, sign out, or delete your account.'],
 ];
 
@@ -146,7 +147,7 @@ function index(ctx) {
       h('div', { class: 'group' },
         rowItem({ href: '#/settings/sync', ico: 'sync', title: 'Sync and data', desc: 'Devices, backup file, export',
           status: st.pending ? `${st.pending} to sync` : st.last_sync ? `Synced ${ago(st.last_sync)}` : '', warn: Boolean(st.pending) }),
-        rowItem({ href: '#/settings/import', ico: 'clipboard', title: 'Bulk import', desc: 'Paste many workout days at once' }),
+        rowItem({ href: '#/settings/import', ico: 'clipboard', title: 'Import workouts', desc: 'Paste many workout days at once' }),
         rowItem({ href: '#/settings/shortcuts', ico: 'phone', title: 'Apple Shortcuts', desc: 'Log and get workouts from Notes on your iPhone' }))),
 
     h('section', { class: 'section' }, h('div', { class: 'label' }, 'Account'),
