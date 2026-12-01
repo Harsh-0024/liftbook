@@ -1523,3 +1523,10 @@ Settings and Stats (headline and end tag agree, tile lines).
 ### Waiting
 - iPhone Safari is signed out of the local stand-in at 192.168.29.209:8794. Sign in there once (any email,
   any password) so phone checks of Liftbook can resume.
+
+## design/settings-no-back-on-desktop
+- On a wide screen Settings is a tab in the top bar, like Home and Stats, yet its page opened with a phone-style
+  back arrow above the title (it went to Home, one click away in the same bar).
+- From 760px wide the Settings page no longer shows that arrow (web/app/screens/settings.js adds a
+  settings-index class; web/styles.css hides its .back). On a phone it stays; pages inside Settings keep theirs.
+- Checked on desktop against the stand-in server. 128 tests pass.
