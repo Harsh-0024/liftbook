@@ -13,6 +13,7 @@ import { normalizeExerciseName } from '../../core/names.js';
 import { planDays, customKeys, nicknamesText } from '../../core/sessions.js';
 import { isNative, pickPhoto, saveFile, linkBackUrl } from '../native.js';
 import { exerciseMatches } from '../../core/search.js';
+import { importGuide, IMPORT_EXAMPLE } from '../import_guide.js';
 
 const SECTIONS = [
   ['profile', 'Profile', 'Name, username, bodyweight, photo'],
@@ -846,7 +847,7 @@ function bulkImport(ctx) {
   const { lb } = ctx;
   const ta = h('textarea', {
     class: 'editor', spellcheck: 'false', autocorrect: 'off', autocapitalize: 'off', autocomplete: 'off', 'aria-label': 'Workouts to import',
-    placeholder: '03/02 Back & Biceps\nPull-Ups - [6-10]\nbw, 10 8 6\n\n04/02 Chest & Shoulders\nBench Press - [6-10]\n80 75, 8 10',
+    placeholder: IMPORT_EXAMPLE,
   });
   const meta = h('span', { class: 'editor-meta', 'aria-live': 'polite' }, 'Nothing is saved yet');
   const go = h('button', { class: 'btn primary small', type: 'button', disabled: true }, 'Import');
@@ -902,7 +903,18 @@ function bulkImport(ctx) {
   }));
   return h('div', {},
     h('div', { class: 'group' }, ta, h('div', { class: 'editor-bar' }, meta, go)),
+    // What to paste, a tap away (the same guide as behind Home's "i").
+    h('details', { class: 'card', style: 'margin-top:14px' },
+      h('summary', {}, 'What to paste'),
+      h('div', { style: 'margin-top:12px' }, importGuide())),
     result);
+}
+
+/** Import workouts opened from a new person's Home: the same page, with Back to Home. */
+export function importScreen(ctx) {
+  return h('div', {},
+    pageHead('Import workouts', 'Paste many workout days at once. Each day starts with its date, day first: 03/02 or 3 Feb.', { back: '#/' }),
+    bulkImport(ctx));
 }
 
 /* ---------------- account ---------------- */

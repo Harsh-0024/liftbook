@@ -6,10 +6,11 @@
 // old one, takes over, and the old copy is removed.
 'use strict';
 
-const VERSION = '1db3150c1a8d';
+const VERSION = '0e5ce39cc0a0';
 const FILES = [
   './',
   'app/data.js',
+  'app/import_guide.js',
   'app/main.js',
   'app/motion.js',
   'app/native.js',

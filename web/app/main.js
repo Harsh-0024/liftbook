@@ -12,7 +12,7 @@ import { homeScreen, historyScreen, workoutScreen, editScreen } from './screens/
 import { logScreen, DRAFT_KEY } from './screens/log.js';
 import { retrieveScreen, retrieveDayScreen, retrieveCustomScreen } from './screens/retrieve.js';
 import { statsScreen, bestsScreen } from './screens/stats.js';
-import { settingsScreen } from './screens/settings.js';
+import { settingsScreen, importScreen } from './screens/settings.js';
 import { coachScreen } from './screens/coach.js';
 import { SHARE_PATH, sharedScreen } from './share.js';
 import { isNative, startNative, wantsApp, appHandOff, watchKeyboard } from './native.js';
@@ -42,6 +42,7 @@ const ROUTES = [
   [/^stats$/, 'stats', statsScreen],
   [/^stats\/bests$/, 'stats', bestsScreen],
   [/^coach$/, 'coach', coachScreen],
+  [/^import$/, 'home', importScreen],
   [/^settings(?:\/([a-z-]+))?$/, 'settings', settingsScreen],
   [/^welcome$/, 'settings', welcomeScreen],
 ];
