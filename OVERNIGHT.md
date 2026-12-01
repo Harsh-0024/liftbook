@@ -1550,3 +1550,7 @@ Settings and Stats (headline and end tag agree, tile lines).
 ## design/recent-rows-exercise-count
 - What: on Home, Recent rows showed only the session under the title, so a workout with no session ("Push") had a bare one-line row next to two-line ones and read as unfinished. Every row now says how many exercises it had ("Session 3 · 10 exercises", "2 exercises"), like Up next does.
 - Checked in the browser (Home, Recent). sw.js rebuilt, npm test passes.
+
+## design/retrieve-done-dates-stand-out
+- What: on Retrieve, the few sessions you have done showed their date in nearly the same grey as the many "Not done yet" tiles, so the cycle didn't read at a glance. Done dates now use brighter text with a small gold dot in front; "Not done yet" stays quiet.
+- Checked in the browser (Retrieve, Cycle 1). sw.js rebuilt, npm test passes.
