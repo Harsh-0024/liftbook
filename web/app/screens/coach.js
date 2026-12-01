@@ -326,7 +326,7 @@ export function coachScreen(ctx) {
 
   page.append(
     // A way back, as Settings has: both open from the header, and the coach had none on a phone.
-    pageHead('AI coach', '', { back: '#/', aside: h('div', { class: 'row' }, fresh, keysButton) }),
+    pageHead('AI coach', '', { back: '#/', tab: true, aside: h('div', { class: 'row' }, fresh, keysButton) }),
     keysCard, thread, starters, askArea, past,
   );
   paintThread();

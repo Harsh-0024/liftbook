@@ -1530,3 +1530,12 @@ Settings and Stats (headline and end tag agree, tile lines).
 - From 760px wide the Settings page no longer shows that arrow (web/app/screens/settings.js adds a
   settings-index class; web/styles.css hides its .back). On a phone it stays; pages inside Settings keep theirs.
 - Checked on desktop against the stand-in server. 128 tests pass.
+
+## design/tab-pages-no-back-on-desktop
+- AI coach had the same leftover as Settings: on a wide screen it is a top-bar tab, yet opened with a back arrow
+  to Home.
+- pageHead now takes `tab: true` for pages that are also top-bar tabs; their back arrow carries a tab-back class
+  that hides from 760px wide (web/app/ui.js, web/styles.css). Settings and AI coach use it; this replaces the
+  Settings-only settings-index rule from design/settings-no-back-on-desktop. Phones keep the arrow.
+- Checked on desktop against the stand-in server: neither page shows the arrow (computed display: none).
+  128 tests pass.
