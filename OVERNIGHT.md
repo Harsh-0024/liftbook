@@ -1510,3 +1510,16 @@ Settings and Stats (headline and end tag agree, tile lines).
 - A borderless button in a page head now pulls out by its padding (web/styles.css `.page-head > .btn.ghost`),
   so its word lines up with the "5 workouts" count. Only All workouts has one. Desktop hover still shows its tint.
 - Checked on the iPhone at 127.0.0.1:8794/?v=r28#/history.
+
+## design/chart-fewer-dots
+- On Stats, a long line (Overall strength on 3M / All, about 100 days) drew a dot on every day, packed so close
+  they read as a beaded chain rather than a line.
+- Dots now show only while each point has at least 14px to itself (a little larger than before); a denser line
+  is a plain stroke with only the latest point marked (web/app/ui.js). 1M still shows its dots.
+- Checked on desktop against the stand-in server (demo data): All is a clean line, 1M keeps spaced dots.
+  Not seen on the iPhone this round: Safari there was signed out of the stand-in (see Waiting).
+  128 tests pass.
+
+### Waiting
+- iPhone Safari is signed out of the local stand-in at 192.168.29.209:8794. Sign in there once (any email,
+  any password) so phone checks of Liftbook can resume.

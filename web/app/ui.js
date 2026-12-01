@@ -321,10 +321,11 @@ export function lineChart(labels, values, { unit = '', base = null, tag = null, 
   const [lx, ly] = P[P.length - 1];
   if (P.length > 1) svg.append(s('line', { x1: pad.l, x2: lx, y1: ly, y2: ly, class: 'guide' }));
   svg.append(s('path', { d: path, class: 'line' }));
-  // A dot for every point while they have room (a little smaller as they crowd), the latest one larger.
+  // A dot for every point while they stand clear of each other, the latest one larger. Packed closer,
+  // the dots ran together into a beaded chain (a 3-month line), so then only the latest keeps one.
   const room = (W - pad.l - pad.r) / Math.max(1, P.length);
-  if (room >= 7) {
-    const r = room >= 10 ? 2.6 : 2.1;
+  if (room >= 14) {
+    const r = room >= 20 ? 2.8 : 2.4;
     P.forEach(([px, py], k) => svg.append(s('circle', { cx: px, cy: py, r: k === P.length - 1 ? 4.5 : r, class: k === P.length - 1 ? 'dot last' : 'dot' })));
   } else {
     svg.append(s('circle', { cx: lx, cy: ly, r: 4.5, class: 'dot last' }));
