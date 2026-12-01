@@ -8,6 +8,7 @@ import { attachPasteTidy } from '../paste.js';
 import { shareLinkBox } from '../share.js';
 import { splitSessionTitle, sessionTitleText, lastDoneBySession } from '../../core/sessions.js';
 import { exerciseMatches } from '../../core/search.js';
+import { importGuide } from '../import_guide.js';
 
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 const WD = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
@@ -35,6 +36,26 @@ const hello = (now = new Date()) => {
   return hr < 12 ? 'Good morning' : hr < 17 ? 'Good afternoon' : 'Good evening';
 };
 
+
+/**
+ * Before the first workout: "Import workouts" beside the other two, for anyone bringing a log
+ * from Notes or another app. The "i" opens what to paste, so the format is known first.
+ */
+function importAction() {
+  const guide = h('div', { class: 'card import-guide-pop', id: 'import-guide', hidden: true }, importGuide());
+  const info = h('button', { class: 'btn big info-btn', type: 'button', 'aria-label': 'What can I import?', 'aria-expanded': 'false', 'aria-controls': 'import-guide', title: 'What can I import?' }, icon('info'));
+  info.addEventListener('click', () => {
+    guide.hidden = !guide.hidden;
+    info.setAttribute('aria-expanded', String(!guide.hidden));
+    info.classList.toggle('on', !guide.hidden);
+  });
+  return h('div', { class: 'import-action' },
+    h('div', { class: 'import-row' },
+      h('a', { class: 'btn big', href: '#/import' }, icon('clipboard'), 'Import workouts'),
+      info),
+    guide);
+}
+
 export function homeScreen(ctx) {
   const { lb } = ctx;
   const profile = lb.profile() || {};
@@ -57,7 +78,8 @@ export function homeScreen(ctx) {
       : h('a', { class: 'btn primary big', href: '#/log' }, icon('plus'), 'Log workout'),
     h('a', { class: 'btn big', href: '#/retrieve' }, icon('list'), 'Retrieve')]
     : [h('a', { class: 'btn primary big', href: '#/retrieve' }, icon('list'), 'Retrieve a plan'),
-      h('a', { class: 'btn big', href: '#/log' }, icon('plus'), 'Log workout')];
+      h('a', { class: 'btn big', href: '#/log' }, icon('plus'), 'Log workout'),
+      importAction()];
 
   return h('div', { class: 'home' },
     h('section', { class: 'hello' },
@@ -73,8 +95,7 @@ export function homeScreen(ctx) {
       h('div', { class: 'group' },
         rowItem({ href: '#/settings/plan', ico: 'plan', title: 'Set up your plan', desc: 'Your days, exercises and target reps' }),
         rowItem({ href: '#/retrieve', ico: 'list', title: 'Retrieve a session', desc: 'Targets and your bests, ready for Notes' }),
-        rowItem({ href: '#/log', ico: 'log', title: 'Log what you lifted', desc: 'Paste it back after the gym' })),
-      h('a', { class: 'see-all', href: '#/settings/import' }, 'Have old workouts? Bulk import them')) : null,
+        rowItem({ href: '#/log', ico: 'log', title: 'Log what you lifted', desc: 'Paste it back after the gym' }))) : null,
     // The plan's next session, with its targets one tap away (not once today's workout is in).
     next && !doneToday ? h('section', { class: 'section', 'aria-label': 'Up next' },
       h('div', { class: 'label' }, 'Up next'),

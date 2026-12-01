@@ -720,6 +720,15 @@ input.rp-title[type="text"]:focus { outline: none; box-shadow: none; border-bott
 .hello h1 { font-size: clamp(2.4rem, 10vw, 2.9rem); margin: 0; overflow-wrap: anywhere; }
 .hello .note { margin: 10px 0 0; color: var(--gold-text); font-size: 0.92rem; }
 .home-actions { display: grid; gap: 12px; margin-top: 34px; }
+/* New person's Home: Import workouts, with an "i" beside it that opens what to paste. */
+.import-row { display: flex; gap: 10px; }
+.import-row > a { flex: 1; }
+.import-row .info-btn { flex: none; width: 52px; padding: 0; color: var(--muted); }
+.import-row .info-btn.on { color: var(--gold-text); border-color: var(--gold); }
+.import-guide-pop { margin-top: 10px; text-align: left; font-size: 0.9rem; }
+.import-guide { color: var(--muted); }
+.import-guide b { color: var(--text-2); }
+.import-guide .import-example { padding: 12px 14px; border-radius: 12px; background: var(--surface-2); color: var(--text); font-size: 0.82rem; line-height: 1.6; }
 .home .section { margin-top: 42px; }
 .see-all { display: block; margin-top: 16px; text-align: center; font-weight: 600; font-size: 0.88rem; }
 /* Home: the last 7 days, a gold tick on each day trained. */

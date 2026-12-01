@@ -1554,3 +1554,8 @@ Settings and Stats (headline and end tag agree, tile lines).
 ## design/retrieve-done-dates-stand-out
 - What: on Retrieve, the few sessions you have done showed their date in nearly the same grey as the many "Not done yet" tiles, so the cycle didn't read at a glance. Done dates now use brighter text with a small gold dot in front; "Not done yet" stays quiet.
 - Checked in the browser (Retrieve, Cycle 1). sw.js rebuilt, npm test passes.
+
+## feature/home-import-workouts
+- What (asked by the user): a new person's Home (no workouts yet) now has a third button, "Import workouts", under Retrieve a plan and Log workout. Beside it, an "i" button opens what to paste: each day starts with its date (day first: 03/02, 3 Feb, 3/2/26 or 2026-02-03, a name after it if you like; no year takes the one before), each exercise on its own line with its sets under it (the same set examples as Log's "How to write sets"), and a two-day example. The button opens a new page, #/import, with Back to Home; it's the same importer as Settings > Bulk import, which stays. That page now has the same guide under "What to paste", and its placeholder is the guide's example. The small "Have old workouts? Bulk import them" link under How it works is gone (the button replaces it).
+- A test checks the guide's example imports as two ready days with nothing left out.
+- Checked in the browser: the new-user Home (rendered with no workouts), the "i" opening and closing the guide, and #/import reading two pasted days ("Import 2 days"); nothing imported. Not checked on the iPhone (Safari there is signed out of the stand-in: Waiting list). sw.js rebuilt, npm test 129 pass.

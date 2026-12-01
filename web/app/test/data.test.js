@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { Store, memoryBackend } from '../store.js';
 import { Liftbook } from '../data.js';
+import { IMPORT_EXAMPLE } from '../import_guide.js';
 
 async function app() {
   const store = await Store.open(memoryBackend());
@@ -229,6 +230,14 @@ test('bulk import reads many days, skips logged ones, saves the rest', async () 
   assert.equal(lb.workout('2026-11-01').title, 'Legs');
   assert.equal(lb.workout('2026-10-31').title, 'Session 1');
   assert.equal(lb.workouts().length, 3);
+});
+
+test('the import guide\'s example imports as written', async () => {
+  const lb = await app();
+  const days = lb.bulkCheck(IMPORT_EXAMPLE, { now: new Date(2026, 10, 4) });
+  assert.deepEqual(days.map((d) => [d.date, d.status, d.check?.exercise_count, d.check?.errors?.length || 0]), [
+    ['2026-02-03', 'ready', 2, 0], ['2026-02-05', 'ready', 2, 0]]);
+  assert.equal(days[0].check.parsed.workout_name, 'Back & Biceps');
 });
 
 test('the check says which names are new, and suggests the one you meant', async () => {
