@@ -1582,3 +1582,8 @@ Settings and Stats (headline and end tag agree, tile lines).
 ## design/back-arrow-beside-title
 - What: on pages with a back arrow (Settings and every page inside it), the arrow stood alone on its own line above the title, so those pages started about 50px lower than Home, Log, Retrieve and Stats, with a gap that looked like a missing heading. The arrow now sits on the title's line, and any description wraps underneath at full width (web/styles.css).
 - Checked on the iPhone (Settings, Workout plan). sw.js rebuilt, npm test 130 pass, diff check and marker grep clean.
+
+## design/new-bests-say-what-they-count
+- What: two tiles were both called "New bests" and disagreed: Stats said 9 for last month, Personal bests said 3 for the last 30 days. Both are right, but they count different things: Stats counts every session that beat its exercise's best so far, Personal bests counts the exercises whose best is recent. The line under each number now says which: "9 times, last month" and "3 exercises, last 30 days" (web/app/screens/stats.js).
+- Also checked and left alone: Home's 15-week streak with nothing listed for 17-23 Nov. The demo's 19, 20 and 24 Nov workouts are deleted test entries; the live ones fall in consecutive Monday-to-Sunday weeks, so the streak is right.
+- Checked on the iPhone (Stats tiles). sw.js rebuilt, npm test 130 pass, diff check and marker grep clean.
