@@ -322,6 +322,12 @@ main.wide { max-width: 860px; }
 /* On a wide screen Settings and AI coach are tabs in the top bar like Home: a back arrow above their title led
    nowhere new. On a phone they open from the header, and keep it. */
 @media (min-width: 760px) { .back.tab-back { display: none; } }
+/* The arrow sits on the title's line, not on a line of its own: alone, it pushed every page that has one
+   (Settings and its pages) about 50px lower than Home, Log, Retrieve and Stats. */
+.page-head > div:has(> .back) { display: flex; flex-wrap: wrap; align-items: center; column-gap: 6px; }
+.page-head > div:has(> .back) > .back { margin: 0 0 6px -8px; flex: none; }
+.page-head > div:has(> .back) > h1 { flex: 1; min-width: 0; }
+.page-head > div:has(> .back) > p { flex-basis: 100%; }
 .loading { padding: 64px 0; display: grid; place-items: center; gap: 14px; color: var(--muted); }
 .spinner { width: 40px; height: 40px; border-radius: 50%; border: 2px solid var(--gold-soft); border-top-color: var(--gold); animation: spin 0.9s linear infinite; }
 @keyframes spin { to { transform: rotate(360deg); } }

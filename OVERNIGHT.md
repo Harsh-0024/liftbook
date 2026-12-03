@@ -1578,3 +1578,7 @@ Settings and Stats (headline and end tag agree, tile lines).
 ## design/log-example-is-next-session
 - What: the grey example in the empty Log box was a made-up "Session 1 - Chest & Biceps" even when the card right above it said Session 4 · Legs is next. The example is now the start of that next session (its date line, body weight and first exercise), so the hint matches the plan. With no plan, the old example stays (web/app/screens/log.js).
 - Checked on the iPhone (Log). sw.js rebuilt, npm test 130 pass, diff check and marker grep clean.
+
+## design/back-arrow-beside-title
+- What: on pages with a back arrow (Settings and every page inside it), the arrow stood alone on its own line above the title, so those pages started about 50px lower than Home, Log, Retrieve and Stats, with a gap that looked like a missing heading. The arrow now sits on the title's line, and any description wraps underneath at full width (web/styles.css).
+- Checked on the iPhone (Settings, Workout plan). sw.js rebuilt, npm test 130 pass, diff check and marker grep clean.
