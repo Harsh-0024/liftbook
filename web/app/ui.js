@@ -278,7 +278,7 @@ export function lineChart(labels, values, { unit = '', base = null, tag = null, 
   svg.append(defs);
   const nums = pts.map((p) => Number(p[1]));
   if (base !== null) nums.push(base);
-  const { lo, hi, places, ticks } = chartScale(nums); // round gridlines (core/axis.js)
+  const { lo, hi, places, ticks } = chartScale(nums, { edge: base }); // round gridlines (core/axis.js)
   const n = Math.max(1, values.length - 1);
   // A single point sits in the middle rather than against the left edge.
   const x = (i) => (pts.length === 1 ? (pad.l + W - pad.r) / 2 : pad.l + (i / n) * (W - pad.l - pad.r));

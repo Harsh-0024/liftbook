@@ -47,3 +47,10 @@ test('any range: four or five lines, round steps, every value inside', () => {
     assert.ok([1, 2, 2.5, 5].some((m) => Math.abs(lead - m) < 1e-9), `step ${s.step}`);
   }
 });
+
+test('a start line below every value is the bottom gridline, with no empty band under it', () => {
+  const { ticks } = chartScale([0, 10.2, 16.3, 10], { edge: 0 });
+  assert.deepEqual(ticks, [0, 5, 10, 15, 20]);
+  // Without it the scale pads past the start, down to -10.
+  assert.equal(chartScale([0, 10.2, 16.3, 10]).ticks[0], -10);
+});
