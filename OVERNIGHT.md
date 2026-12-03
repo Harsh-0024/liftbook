@@ -1607,3 +1607,7 @@ Settings and Stats (headline and end tag agree, tile lines).
 ## design/chart-end-tag-breathes
 - What: the gold tag at the end of a chart line ("+10%" on Overall strength) was 8px + 7px a character wide, so the bold figure filled the pill and its round ends touched the text. It now gets 7px either side (14px + 7px a character); the chart's right margin, which already reserved 54px, holds it unchanged for short tags.
 - Checked on the iPhone (Stats, 1M). sw.js rebuilt, npm test 130 pass, diff check and marker grep clean.
+
+## design/save-key-off-until-typed
+- What: the AI coach's "Save key" was a bright gold button with the key box empty, where pressing it only led to an error. As with Save on Log, it now reads as off until a key is pasted, and goes off again once the key is saved (a failed save leaves it on, with the key still there).
+- Checked on the iPhone that it reads off with the box empty; the simulator's typing does not reach the field (same as on Log), so the switch-on was checked in the code (the `busy` helper keeps the value the work sets). sw.js rebuilt, npm test 130 pass, diff check and marker grep clean.

@@ -206,11 +206,15 @@ export function coachScreen(ctx) {
     const key = h('input', {
       id: 'key_value', type: 'password', autocomplete: 'off', autocapitalize: 'off', spellcheck: 'false', placeholder: 'AIza… or gsk_…',
     });
-    const save = h('button', { class: 'btn primary', type: 'button' }, 'Save key');
+    // As Save on Log: with the key box empty there is nothing to save, and a bright gold button
+    // there only led to an error. It switches on as a key is pasted.
+    const save = h('button', { class: 'btn primary', type: 'button', disabled: true }, 'Save key');
+    key.addEventListener('input', () => { save.disabled = !key.value.trim(); });
     save.addEventListener('click', busy(save, async () => {
       await online.addKey(label.value, key.value);
       key.value = '';
       label.value = '';
+      save.disabled = true;
       toast('Key saved. Ask away.');
       showKeys = !first && showKeys;
       await loadKeys();
