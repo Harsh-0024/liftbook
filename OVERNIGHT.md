@@ -1615,3 +1615,7 @@ Settings and Stats (headline and end tag agree, tile lines).
 ## design/month-label-stays-in-view
 - What: All workouts groups 40 workouts under month labels, but once you scrolled past a label you lost which month you were in. The month label (with its count) now sticks just under the header until the next month pushes it up. The header's height is measured once and kept in `--topbar-h`, so it fits the phone and desktop headers alike.
 - Checked on the iPhone (October 2026 stays pinned while scrolling). sw.js rebuilt, npm test 130 pass, diff check and marker grep clean.
+
+## fix/log-zero-count-not-green
+- What: on Log, text with no exercise in it yet (a lone "x", or only the date and title line) showed "0 exercises · 0 sets" in success green, with Save lit gold even though pressing it could only fail. The count now stays plain grey until there's an exercise, and Save stays off until there's one to keep. With mistakes in the text, the problem list still shows as it's checked, so nothing is hidden by Save being off.
+- Checked on the iPhone with "x" in the box (grey count, Save off). The simulator's typing doesn't reach the box, so turning Save back on with a real workout was checked in the code (`exercise_count` counts valid exercises). sw.js rebuilt, npm test 130 pass, diff check and marker grep clean.

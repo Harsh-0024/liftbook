@@ -136,8 +136,10 @@ export function logScreen(ctx) {
     const exercises = (c.parsed?.exercises || []);
     // Only the first line so far (the date and title): still being written, so no complaints yet.
     const started = text.split('\n').filter((l) => l.trim()).length > 1;
+    // "0 exercises · 0 sets" isn't a success (no green), and there's nothing yet for Save to keep.
+    save.disabled = !c.exercise_count;
     preview.replaceChildren(c.parsed
-      ? h('span', { class: c.errors.length && started ? 'error' : 'ok' }, `${c.exercise_count} exercise${c.exercise_count === 1 ? '' : 's'} · ${c.set_count} set${c.set_count === 1 ? '' : 's'}`)
+      ? h('span', { class: c.errors.length && started ? 'error' : c.exercise_count ? 'ok' : 'none' }, `${c.exercise_count} exercise${c.exercise_count === 1 ? '' : 's'} · ${c.set_count} set${c.set_count === 1 ? '' : 's'}`)
       : 'Nothing to check yet');
     // Retrieve's 1, 1 still waiting under an exercise isn't a mistake: say how much is filled in
     // ("1 of 8 filled in"), and keep red for real problems.
