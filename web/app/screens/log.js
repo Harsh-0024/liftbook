@@ -93,6 +93,10 @@ export function logScreen(ctx) {
     const iso = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
     const next = workouts.length && workouts[0].day !== iso ? lb.nextSession() : null;
     if (next) {
+      // The grey example in the empty box is the start of that session, not a made-up
+      // "Session 1 - Chest & Biceps" under a card saying Session 4 · Legs is next.
+      const sample = lb.retrieveDay('Session', next.id);
+      if (sample.exercises) ta.placeholder = sample.text.split('\n\n').slice(0, 3).join('\n\n');
       const name = `Session ${next.id}${next.title ? ` · ${next.title}` : ''}`;
       startRow = h('div', { class: 'group gold log-start' }, rowItem({
         ico: 'list', title: `Start from ${name}`,
