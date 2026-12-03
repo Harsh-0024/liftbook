@@ -274,6 +274,9 @@ body.keyboard-open { padding-bottom: 0; }
 .footer { margin-top: auto; padding: 28px 16px 24px; text-align: center; color: var(--subtle); font-size: 0.82rem; border-top: 1px solid var(--line); position: relative; }
 .footer::before { content: ""; position: absolute; top: -1px; left: 50%; transform: translateX(-50%); width: 120px; height: 1px; background: linear-gradient(90deg, transparent, var(--gold), transparent); opacity: 0.5; }
 
+/* Phone: Home's second button repeated the tab bar's Retrieve and pushed Up next below the fold. */
+@media (max-width: 759px) { .btn.home-alt { display: none; } }
+
 @media (min-width: 760px) {
   body { padding-bottom: 0; }
   .tabbar { display: none; }
