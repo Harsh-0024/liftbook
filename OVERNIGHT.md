@@ -1574,3 +1574,7 @@ Settings and Stats (headline and end tag agree, tile lines).
 ## design/home-phone-one-action
 - What: on the phone, Home had two full-width buttons, Log workout and Retrieve, and the tab bar right below has Retrieve too. The second button pushed Up next down and the week strip below the fold. Below 760px (where the tab bar shows) the Retrieve button now hides, so Log workout stands alone and Up next plus the week strip move into view. Computers keep both buttons; a new account's first steps are unchanged (web/app/screens/home.js, web/styles.css).
 - Checked on the iPhone (Home). sw.js rebuilt, npm test pass, diff check and marker grep clean.
+
+## design/log-example-is-next-session
+- What: the grey example in the empty Log box was a made-up "Session 1 - Chest & Biceps" even when the card right above it said Session 4 · Legs is next. The example is now the start of that next session (its date line, body weight and first exercise), so the hint matches the plan. With no plan, the old example stays (web/app/screens/log.js).
+- Checked on the iPhone (Log). sw.js rebuilt, npm test 130 pass, diff check and marker grep clean.
