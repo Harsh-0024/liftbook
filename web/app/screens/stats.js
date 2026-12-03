@@ -297,7 +297,9 @@ export function statsScreen(ctx) {
         view.best ? tile('Best', view.best.text, formatDay(view.best.day, { weekday: false, year: false })) : tile('Best', '–', ''),
         // Two tiles called "New bests" showed 9 here and 3 on Personal bests: this one counts every
         // session that beat its exercise's best so far, that one the exercises whose best is recent.
-        tile('New bests', String(view.newBests), `${view.newBests === 1 ? 'time' : 'times'}, ${view.rangeText}`, 'gold'),
+        // Its caption read "times, last month" and broke over two lines on a phone; the range alone says it,
+        // like the Best tile's date ("Last month", "All time").
+        tile('New bests', String(view.newBests), view.rangeText.charAt(0).toUpperCase() + view.rangeText.slice(1), 'gold'),
         view.top ? tile('Most improved', view.top.text, view.top.name) : tile('Most improved', '–', 'nothing yet'));
     } else {
       // Rate had a chart of bare percentages and no headline: say what the line is now, and per what.
