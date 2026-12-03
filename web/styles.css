@@ -349,6 +349,12 @@ main.wide { max-width: 860px; }
   display: flex; align-items: baseline; justify-content: space-between; gap: 12px;
   margin: 0 4px 10px; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--subtle);
 }
+/* All workouts: the month you're scrolling through stays named, just under the header. */
+.month-label {
+  position: sticky; top: var(--topbar-h, 0px); z-index: 4;
+  margin: 0 -12px 10px; padding: 10px 16px 8px;
+  background: var(--bg);
+}
 .label a, .label button { text-transform: none; letter-spacing: 0; font-weight: 600; font-size: 0.8rem; }
 .section { margin-top: 30px; }
 .section:first-child { margin-top: 0; }

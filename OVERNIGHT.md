@@ -1611,3 +1611,7 @@ Settings and Stats (headline and end tag agree, tile lines).
 ## design/save-key-off-until-typed
 - What: the AI coach's "Save key" was a bright gold button with the key box empty, where pressing it only led to an error. As with Save on Log, it now reads as off until a key is pasted, and goes off again once the key is saved (a failed save leaves it on, with the key still there).
 - Checked on the iPhone that it reads off with the box empty; the simulator's typing does not reach the field (same as on Log), so the switch-on was checked in the code (the `busy` helper keeps the value the work sets). sw.js rebuilt, npm test 130 pass, diff check and marker grep clean.
+
+## design/month-label-stays-in-view
+- What: All workouts groups 40 workouts under month labels, but once you scrolled past a label you lost which month you were in. The month label (with its count) now sticks just under the header until the next month pushes it up. The header's height is measured once and kept in `--topbar-h`, so it fits the phone and desktop headers alike.
+- Checked on the iPhone (October 2026 stays pinned while scrolling). sw.js rebuilt, npm test 130 pass, diff check and marker grep clean.
