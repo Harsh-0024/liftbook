@@ -1587,3 +1587,7 @@ Settings and Stats (headline and end tag agree, tile lines).
 - What: two tiles were both called "New bests" and disagreed: Stats said 9 for last month, Personal bests said 3 for the last 30 days. Both are right, but they count different things: Stats counts every session that beat its exercise's best so far, Personal bests counts the exercises whose best is recent. The line under each number now says which: "9 times, last month" and "3 exercises, last 30 days" (web/app/screens/stats.js).
 - Also checked and left alone: Home's 15-week streak with nothing listed for 17-23 Nov. The demo's 19, 20 and 24 Nov workouts are deleted test entries; the live ones fall in consecutive Monday-to-Sunday weeks, so the streak is right.
 - Checked on the iPhone (Stats tiles). sw.js rebuilt, npm test 130 pass, diff check and marker grep clean.
+
+## fix/select-beside-title
+- What: on All workouts (phone), Select sat alone on its own line, indented, with a gap above the search. The title block (back arrow + h1) took the full width; it now shrinks (flex: 1 1 0), so Select sits on the "40 workouts logged." line at the right edge again.
+- Checked on the iPhone. sw.js rebuilt, npm test 130 pass, diff check and marker grep clean.

@@ -324,7 +324,8 @@ main.wide { max-width: 860px; }
 @media (min-width: 760px) { .back.tab-back { display: none; } }
 /* The arrow sits on the title's line, not on a line of its own: alone, it pushed every page that has one
    (Settings and its pages) about 50px lower than Home, Log, Retrieve and Stats. */
-.page-head > div:has(> .back) { display: flex; flex-wrap: wrap; align-items: center; column-gap: 6px; }
+/* flex: 1 1 0 lets the block shrink: at its full width it pushed All workouts' Select onto a line of its own. */
+.page-head > div:has(> .back) { display: flex; flex-wrap: wrap; align-items: center; column-gap: 6px; flex: 1 1 0; min-width: 0; }
 .page-head > div:has(> .back) > .back { margin: 0 0 6px -8px; flex: none; }
 .page-head > div:has(> .back) > h1 { flex: 1; min-width: 0; }
 .page-head > div:has(> .back) > p { flex-basis: 100%; }
