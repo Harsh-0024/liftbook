@@ -1644,3 +1644,7 @@ Settings and Stats (headline and end tag agree, tile lines).
 ## design/plan-meta-wraps-cleanly
 - What: under a plan's title on Retrieve, the line "8 exercises · 20 sets · bodyweight 79.5 kg · Nothing logged yet" wrapped on the phone so the second line began with a lone "· Nothing logged yet". Each part now keeps its own "·" and never splits, so a wrapped line always starts with a word ("bodyweight 79.5 kg · Nothing logged yet").
 - Checked on the iPhone (Session 5 · Chest & Triceps). Note: the Mac's network address changed to 10.173.255.199, so phone checks now use that; the new address starts signed out, signed in again as the mock demo user through the mock server's /__signin page. sw.js rebuilt, 130 tests pass, diff check and marker grep clean.
+
+## improve/stronger-since-drops-this-year
+- What: Stats → Overall strength said "+10% stronger since Aug 2026" in December 2026; the year added nothing. When the start is this year it now reads "stronger since August" (full month name); a start in an earlier year keeps "Aug 2025". The same applies to "below your … start" and "level with your … start".
+- Checked on the iPhone (Stats, 1M). Looked over Home too (Up next, Last 7 days, Recent, Overall tiles) and left it: the 15-week streak is right (last week had a workout). sw.js rebuilt, 130 tests pass, diff check and marker grep clean.

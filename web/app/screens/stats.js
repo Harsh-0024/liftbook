@@ -275,8 +275,12 @@ export function statsScreen(ctx) {
     const view = mode === 'index' ? overallView(overall, range) : null;
     if (view) {
       const [fy, fm] = String(view.firstLabel).split('-').map(Number);
-      const sinceText = view.direction === 'up' ? `stronger since ${MONTHS[fm - 1]} ${fy}`
-        : view.direction === 'down' ? `below your ${MONTHS[fm - 1]} ${fy} start` : `level with your ${MONTHS[fm - 1]} ${fy} start`;
+      // "since August" this year; the year only when the start was in an earlier one ("Aug 2025").
+      const start = fy === new Date().getFullYear()
+        ? new Date(fy, fm - 1, 1).toLocaleString('en-GB', { month: 'long' })
+        : `${MONTHS[fm - 1]} ${fy}`;
+      const sinceText = view.direction === 'up' ? `stronger since ${start}`
+        : view.direction === 'down' ? `below your ${start} start` : `level with your ${start} start`;
       hero = h('div', { class: 'hero' },
         h('b', { class: view.direction === 'down' ? 'down' : '' }, view.headline),
         h('span', {}, sinceText),
