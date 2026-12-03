@@ -1627,3 +1627,7 @@ Settings and Stats (headline and end tag agree, tile lines).
 ## design/new-bests-tile-short-caption
 - What: on the Stats screen's Overall strength card, the New bests tile's caption read "times, last month" and broke over two lines on a phone, making that tile (and the row) taller than its neighbours. The caption is now just the range, capitalised ("Last month", "Last 3 months", "All time"), the way the Best tile shows a date and Most improved shows a name.
 - Checked on the iPhone (dark): "9 / Last month" on one line; the three tiles are even. sw.js rebuilt, 130 tests pass, diff check and marker grep clean.
+
+## improve/log-example-shows-real-sets
+- What: the grey example in the empty Log box is the start of the next session from the plan. Session 4 · Legs begins with an exercise not done yet, so the example showed "Hanging Oblique Knee Raise / 1, 1 / 1, 1 / 1, 1": Retrieve's fill-in marks, which in grey read as three sets of one rep at 1 kg, a poor example of how to write sets. The example now keeps the date-and-title and Body Weight lines and shows the first exercise that has real numbers (here "Leg Extension - [2, 12-20] / 45, 12 / 40, 12"); if none has any, the first exercise as before.
+- Checked on the iPhone (dark). sw.js rebuilt, 130 tests pass, diff check and marker grep clean.
