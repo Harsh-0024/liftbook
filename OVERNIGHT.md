@@ -1623,3 +1623,7 @@ Settings and Stats (headline and end tag agree, tile lines).
 ## design/since-first-shows-direction
 - What: on Stats › Exercise, the line above the chart shows a drop in red ("↓ 9 kg less than on 8 Nov"), but the "Since first" tile below it showed "−20%" in plain white, so a 20% fall read the same as a rise. The tile's number is now red when down and green when up (Improving's green; gold stays the Best tile's). Level stays plain.
 - Checked on the iPhone (Barbell Curl, −20% in red under the red change line). sw.js rebuilt, npm test 130 pass, diff check and marker grep clean.
+
+## design/new-bests-tile-short-caption
+- What: on the Stats screen's Overall strength card, the New bests tile's caption read "times, last month" and broke over two lines on a phone, making that tile (and the row) taller than its neighbours. The caption is now just the range, capitalised ("Last month", "Last 3 months", "All time"), the way the Best tile shows a date and Most improved shows a name.
+- Checked on the iPhone (dark): "9 / Last month" on one line; the three tiles are even. sw.js rebuilt, 130 tests pass, diff check and marker grep clean.
