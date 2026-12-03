@@ -1599,3 +1599,7 @@ Settings and Stats (headline and end tag agree, tile lines).
 ## design/disabled-save-reads-off
 - What: a switched-off gold button (Log's Save with an empty box) was gold at 55% opacity, a muddy olive that looked half on. Disabled primary buttons are now an outline in the quiet text colour; enabled ones are unchanged (the rule only matches :disabled, and Log sets save.disabled from the box's text).
 - Checked on the iPhone with the box empty. sw.js rebuilt, npm test 130 pass, diff check and marker grep clean.
+
+## fix/home-link-opens-home
+- What: `#/home` (the Home tab's own name, an easy link to type or bookmark) showed "Page not found". It now opens Home, with the Home tab lit; `#/` still works as before.
+- Checked on the iPhone. sw.js rebuilt, npm test 130 pass, diff check and marker grep clean.
