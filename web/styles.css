@@ -490,6 +490,9 @@ a.stat:active { background: var(--gold-soft); }
 .btn.block { width: 100%; }
 .btn.on { border-color: var(--gold); background: var(--gold-soft); color: var(--gold-text); }
 .btn:disabled { opacity: 0.55; cursor: default; transform: none; }
+/* Gold at half strength on the dark card read as a muddy olive that looked half on (Log's Save with an
+   empty box): switched off, it is an outline in the quiet text colour. */
+.btn.primary:disabled { background: transparent; border-color: var(--line); color: var(--muted); box-shadow: none; opacity: 1; }
 .btn.ghost { border-color: transparent; background: none; color: var(--gold-text); }
 @media (hover: hover) { .btn.ghost:hover { background: var(--gold-soft); } }
 /* History: Select to delete several workouts. */

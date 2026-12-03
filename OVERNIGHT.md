@@ -1595,3 +1595,7 @@ Settings and Stats (headline and end tag agree, tile lines).
 ## design/rate-says-per-day
 - What: Stats → Rate showed a chart of bare percentages with no headline and no unit. It now leads with the current rate, like Strength does ("−0.4% a day, on average, right now", red when negative), and the note under the chart says it is the average change per day across every exercise (core/stats.js: "Improvement Rate (per day)").
 - Checked on the iPhone. sw.js rebuilt, npm test pass, diff check and marker grep clean.
+
+## design/disabled-save-reads-off
+- What: a switched-off gold button (Log's Save with an empty box) was gold at 55% opacity, a muddy olive that looked half on. Disabled primary buttons are now an outline in the quiet text colour; enabled ones are unchanged (the rule only matches :disabled, and Log sets save.disabled from the box's text).
+- Checked on the iPhone with the box empty. sw.js rebuilt, npm test 130 pass, diff check and marker grep clean.
