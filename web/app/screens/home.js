@@ -76,7 +76,8 @@ export function homeScreen(ctx) {
     ? [doneToday
       ? h('a', { class: 'btn primary big', href: `#/workout/${recent[0].day}` }, icon('check'), 'Today’s workout')
       : h('a', { class: 'btn primary big', href: '#/log' }, icon('plus'), 'Log workout'),
-    h('a', { class: 'btn big', href: '#/retrieve' }, icon('list'), 'Retrieve')]
+    // On a phone the tab bar already has Retrieve one tap away, so this second button hides there (styles.css).
+    h('a', { class: 'btn big home-alt', href: '#/retrieve' }, icon('list'), 'Retrieve')]
     : [h('a', { class: 'btn primary big', href: '#/retrieve' }, icon('list'), 'Retrieve a plan'),
       h('a', { class: 'btn big', href: '#/log' }, icon('plus'), 'Log workout'),
       importAction()];
