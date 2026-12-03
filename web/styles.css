@@ -1215,6 +1215,8 @@ label.rowi { cursor: pointer; }
 .hero .hero-change { flex-basis: 100%; margin-top: 2px; color: var(--text-2); font-size: 0.88rem; }
 .hero .hero-change strong { font-weight: 600; color: var(--gold-text); }
 .hero .hero-change.down strong { color: var(--bad); }
+.stat b.up { color: var(--good); }
+.stat b.down { color: var(--bad); }
 
 /* Stats: Consistency calendar (a square a day, deeper gold = more sets) */
 .cal { margin-top: 10px; }

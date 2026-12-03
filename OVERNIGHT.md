@@ -1619,3 +1619,7 @@ Settings and Stats (headline and end tag agree, tile lines).
 ## fix/log-zero-count-not-green
 - What: on Log, text with no exercise in it yet (a lone "x", or only the date and title line) showed "0 exercises · 0 sets" in success green, with Save lit gold even though pressing it could only fail. The count now stays plain grey until there's an exercise, and Save stays off until there's one to keep. With mistakes in the text, the problem list still shows as it's checked, so nothing is hidden by Save being off.
 - Checked on the iPhone with "x" in the box (grey count, Save off). The simulator's typing doesn't reach the box, so turning Save back on with a real workout was checked in the code (`exercise_count` counts valid exercises). sw.js rebuilt, npm test 130 pass, diff check and marker grep clean.
+
+## design/since-first-shows-direction
+- What: on Stats › Exercise, the line above the chart shows a drop in red ("↓ 9 kg less than on 8 Nov"), but the "Since first" tile below it showed "−20%" in plain white, so a 20% fall read the same as a rise. The tile's number is now red when down and green when up (Improving's green; gold stays the Best tile's). Level stays plain.
+- Checked on the iPhone (Barbell Curl, −20% in red under the red change line). sw.js rebuilt, npm test 130 pass, diff check and marker grep clean.

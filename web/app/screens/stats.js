@@ -446,7 +446,10 @@ export function statsScreen(ctx) {
           // One session has nothing to be "since": say so instead of a flat 0%.
           c.labels.length < 2 ? tile('Since first', '–', 'one session so far')
             : tile('Since first', pctText(st.improvement_pct || 0, Math.abs(st.improvement_pct || 0) < 10 ? 1 : 0),
-              `from ${formatDay(c.labels[0], { weekday: false, year: false })}`),
+              `from ${formatDay(c.labels[0], { weekday: false, year: false })}`,
+              // Down in the red of the change line above it ("↓ 9 kg less than…"), up in Improving's green
+              // (gold is the Best tile's).
+              (st.improvement_pct || 0) > 0 ? 'up' : (st.improvement_pct || 0) < 0 ? 'down' : ''),
           tile('Sessions', String(c.labels.length), c.labels.length ? `last ${formatDay(c.labels[c.labels.length - 1], { weekday: false, year: false })}` : null)),
         sessionList(lb.exerciseSessions(exercise), c));
     }
