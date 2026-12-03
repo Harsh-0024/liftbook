@@ -1560,3 +1560,9 @@ Settings and Stats (headline and end tag agree, tile lines).
 - A test checks the guide's example imports as two ready days with nothing left out.
 - Checked in the browser: the new-user Home (rendered with no workouts), the "i" opening and closing the guide, and #/import reading two pasted days ("Import 2 days"); nothing imported. Not checked on the iPhone (Safari there is signed out of the stand-in: Waiting list). sw.js rebuilt, npm test 129 pass.
 - Follow-up: Settings' "Bulk import" row and page are now "Import workouts" too, the same name as the Home button, so the two read as one thing. Checked in the browser; npm test 129 pass.
+
+## design/stats-change-names-the-day
+- Stats exercise card: when the first and latest sessions are in the same month, the change line
+  names the day ("9 kg less than on 8 Nov") instead of the vague "than in Nov 2026". Across months it
+  still says "than in Sep 2026". exerciseHeadline returns day and sameMonth; tests cover both.
+- Checks: git diff --check clean, no conflict markers, sw.js rebuilt, npm test 129 pass.

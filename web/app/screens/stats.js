@@ -411,11 +411,12 @@ export function statsScreen(ctx) {
       if (head) {
         const u = head.unit ? ` ${head.unit}` : '';
         const ch = head.change;
-        const when = ch ? `${MONTHS[ch.month - 1]} ${ch.year}` : '';
+        // "than in Sep 2026" over months; within one month the day says more ("than on 8 Nov").
+        const when = !ch ? '' : ch.sameMonth && ch.day ? `on ${ch.day} ${MONTHS[ch.month - 1]}` : `in ${MONTHS[ch.month - 1]} ${ch.year}`;
         const change = !ch ? null
-          : ch.direction === 'level' ? h('small', { class: 'hero-change' }, `Level with ${when}`)
+          : ch.direction === 'level' ? h('small', { class: 'hero-change' }, `Level with ${when.replace(/^(in|on) /, '')}`)
             : h('small', { class: `hero-change ${ch.direction}` },
-              h('strong', {}, `${ch.direction === 'down' ? '↓' : '↑'} ${fmtNum(ch.amount, places)}${u}`), ` ${ch.direction === 'down' ? 'less' : 'more'} than in ${when}`);
+              h('strong', {}, `${ch.direction === 'down' ? '↓' : '↑'} ${fmtNum(ch.amount, places)}${u}`), ` ${ch.direction === 'down' ? 'less' : 'more'} than ${when}`);
         exHero = h('div', { class: 'hero' }, h('b', {}, `${fmtNum(head.value, places)}${u}`), h('span', {}, head.what), change);
       }
       // The session with the highest estimated max, for the Best tile's date.
