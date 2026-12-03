@@ -20,6 +20,11 @@ import { installShortcuts } from './shortcuts.js';
 
 const main = document.getElementById('app');
 document.getElementById('year').textContent = String(new Date().getFullYear());
+// The header's height, so a month label in All workouts can stick just under it.
+const topbar = document.querySelector('.topbar');
+if (topbar && 'ResizeObserver' in window) {
+  new ResizeObserver(() => document.documentElement.style.setProperty('--topbar-h', `${topbar.offsetHeight}px`)).observe(topbar);
+}
 const pill = document.getElementById('sync-pill');
 const client = createClient({ url: SUPABASE_URL, key: SUPABASE_ANON_KEY });
 const dbName = (uid) => `liftbook-${uid}`;

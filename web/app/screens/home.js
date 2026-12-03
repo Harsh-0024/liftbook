@@ -206,7 +206,7 @@ export function historyScreen(ctx) {
       const [y, m] = k.split('-').map(Number);
       const n = inMonth.get(k);
       return h('section', { class: 'section' },
-        h('div', { class: 'label' }, `${MONTHS[m - 1]} ${y}`, h('span', {}, `${n} workout${n === 1 ? '' : 's'}`)),
+        h('div', { class: 'label month-label' }, `${MONTHS[m - 1]} ${y}`, h('span', {}, `${n} workout${n === 1 ? '' : 's'}`)),
         h('div', { class: `group${pick.on ? ' picking' : ''}` }, ws.map((w) => {
           const [yy, mm, dd] = w.day.split('-').map(Number);
           const split = splitSessionTitle(w.title);
