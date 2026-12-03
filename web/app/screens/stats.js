@@ -295,7 +295,9 @@ export function statsScreen(ctx) {
         name: 'Overall strength against your start', say: (v) => (Math.abs(v) < 0.05 ? 'level with the start' : pctText(v, 1)) });
       tiles = h('div', { class: 'grid-3', style: 'margin-top:14px' },
         view.best ? tile('Best', view.best.text, formatDay(view.best.day, { weekday: false, year: false })) : tile('Best', '–', ''),
-        tile('New bests', String(view.newBests), view.rangeText, 'gold'),
+        // Two tiles called "New bests" showed 9 here and 3 on Personal bests: this one counts every
+        // session that beat its exercise's best so far, that one the exercises whose best is recent.
+        tile('New bests', String(view.newBests), `${view.newBests === 1 ? 'time' : 'times'}, ${view.rangeText}`, 'gold'),
         view.top ? tile('Most improved', view.top.text, view.top.name) : tile('Most improved', '–', 'nothing yet'));
     } else {
       chart = lineChart(oLabels.map(short), oValues, { unit: overall.unit === 'percent' && mode === 'rate' ? '%' : '',
@@ -546,7 +548,7 @@ export function bestsScreen(ctx) {
   return h('div', {}, pageHead('Personal bests', 'The best each exercise has reached.', { back: '#/stats' }),
     all.length ? h('div', { class: 'grid-3 bests-stats', style: 'margin-bottom:16px' },
       tile('Exercises', String(all.length), (n => `in ${n} workout${n === 1 ? '' : 's'}`)(lb.workouts().length)),
-      tile('New bests', String(fresh.length), 'last 30 days', 'gold'),
+      tile('New bests', String(fresh.length), `${fresh.length === 1 ? 'exercise' : 'exercises'}, last 30 days`, 'gold'),
       latest ? tile('Latest best', day(latest.bestDay), latest.label) : tile('Latest best', '–', '')) : null,
     all.length ? h('div', { class: 'search', style: 'margin-bottom:14px' }, icon('search'), search) : null,
     body,
