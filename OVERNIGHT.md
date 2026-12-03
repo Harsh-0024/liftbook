@@ -1631,3 +1631,12 @@ Settings and Stats (headline and end tag agree, tile lines).
 ## improve/log-example-shows-real-sets
 - What: the grey example in the empty Log box is the start of the next session from the plan. Session 4 · Legs begins with an exercise not done yet, so the example showed "Hanging Oblique Knee Raise / 1, 1 / 1, 1 / 1, 1": Retrieve's fill-in marks, which in grey read as three sets of one rep at 1 kg, a poor example of how to write sets. The example now keeps the date-and-title and Body Weight lines and shows the first exercise that has real numbers (here "Leg Extension - [2, 12-20] / 45, 12 / 40, 12"); if none has any, the first exercise as before.
 - Checked on the iPhone (dark). sw.js rebuilt, 130 tests pass, diff check and marker grep clean.
+
+## fix/retrieve-rows-not-saved-as-sets
+- Bug: Personal bests listed "Chest-Supported Machine High Row: 1 kg, top set 1 × 1" and "Hyper Extension: BW × 1". Those are Retrieve's fill-in marks saved as real sets. Retrieve writes the mark one row per set ("1, 1" three times; "bw/4, 1" for bodyweight), but `isRetrievePlaceholder` (the save check that leaves such exercises out) only knew the one-line form ("1 1 1, 1 1 1"), so a blank exercise from a Retrieve plan was saved as 1 kg x 1 sets and showed up as a best.
+- Fix: every set row after the name must be a fill-in mark (all 1 kg or all bw/4, all 1 rep); a mix with any real row is still a real exercise. Tests added for the row forms and for a mixed one.
+- Checked on the iPhone (dark): Log → Start from Session 4 · Legs now reads "1 of 8 filled in" (the seven blank ones are "To fill in" and left out on save). Not done: sets already saved this way stay in the data (the demo's 25 Nov session); deleting them is the user's call → Waiting list.
+- sw.js rebuilt, 130 tests pass (the placeholder test gained cases), diff check and marker grep clean.
+
+### Waiting
+- Liftbook: sets saved before this fix from Retrieve's per-row "1, 1" marks (e.g. the demo's 25 Nov Chest-Supported Machine High Row 1 kg x 1) still count as personal bests. Clean them from the data, or have Personal bests skip 1 kg x 1 sets? Needs a decision on touching saved history.
