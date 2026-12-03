@@ -168,13 +168,18 @@ function isDefaultNumericSets(value) {
  */
 export function isRetrievePlaceholder(exerciseString) {
   const lines = String(exerciseString || '').split('\n').map((l) => l.trim()).filter(Boolean);
-  if (lines.length !== 2) return false;
-  const parts = lines[1].toLowerCase().split(',');
-  if (parts.length !== 2) return false;
-  const [weights, reps] = parts.map((p) => p.trim().split(/\s+/).filter(Boolean));
-  if (!weights.length || !reps.length) return false;
-  const sameWeight = weights.every((w) => w === '1') || weights.every((w) => w === 'bw/4');
-  return sameWeight && reps.every((r) => r === '1');
+  // Retrieve writes one row per set ("1, 1" three times, setsLineAsRows), not only the one-line
+  // "1 1 1, 1 1 1": every set row must be a fill-in mark. Only the one-line form was caught, so a
+  // left-blank exercise was saved as 1 kg x 1 sets and listed among the personal bests.
+  if (lines.length < 2) return false;
+  return lines.slice(1).every((line) => {
+    const parts = line.toLowerCase().split(',');
+    if (parts.length !== 2) return false;
+    const [weights, reps] = parts.map((p) => p.trim().split(/\s+/).filter(Boolean));
+    if (!weights.length || !reps.length) return false;
+    const sameWeight = weights.every((w) => w === '1') || weights.every((w) => w === 'bw/4');
+    return sameWeight && reps.every((r) => r === '1');
+  });
 }
 
 const DATA_LIKE = (s) => Boolean(re('^(?:bw|,|-?\\d)').match(strip(s || '').toLowerCase()));
