@@ -96,7 +96,19 @@ export function logScreen(ctx) {
       // The grey example in the empty box is the start of that session, not a made-up
       // "Session 1 - Chest & Biceps" under a card saying Session 4 · Legs is next.
       const sample = lb.retrieveDay('Session', next.id);
-      if (sample.exercises) ta.placeholder = sample.text.split('\n\n').slice(0, 3).join('\n\n');
+      // Its example exercise is the first with real numbers: one you haven't done yet carries
+      // Retrieve's "1, 1" fill-in marks, which in grey read as three sets of one rep at 1 kg.
+      if (sample.exercises) {
+        const blocks = sample.text.split('\n\n');
+        const head = blocks.slice(0, /^body ?weight/i.test(blocks[1] || '') ? 2 : 1);
+        const fillIn = (b) => {
+          const sets = b.split('\n').slice(1).map((l) => l.trim()).filter(Boolean);
+          return sets.length > 0 && sets.every((l) => /^(?:1|bw\/4)(?:\s+(?:1|bw\/4))*\s*,\s*1(?:\s+1)*$/i.test(l));
+        };
+        const rest = blocks.slice(head.length);
+        const example = rest.find((b) => !fillIn(b)) || rest[0];
+        ta.placeholder = [...head, ...(example ? [example] : [])].join('\n\n');
+      }
       const name = `Session ${next.id}${next.title ? ` · ${next.title}` : ''}`;
       startRow = h('div', { class: 'group gold log-start' }, rowItem({
         ico: 'list', title: `Start from ${name}`,
