@@ -65,10 +65,10 @@ test('sorting: latest best, highest (timed last) and A to Z', () => {
 
 test('exerciseHeadline: latest value, what it is, and the change since the first shown', () => {
   const h = exerciseHeadline(['2026-08-23', '2026-09-10', '2026-11-16'], [72, 105, 70]);
-  assert.deepEqual(h, { value: 70, unit: 'kg', what: 'estimated max, latest session', change: { direction: 'down', amount: 2, year: 2026, month: 8 } });
+  assert.deepEqual(h, { value: 70, unit: 'kg', what: 'estimated max, latest session', change: { direction: 'down', amount: 2, year: 2026, month: 8, day: 23, sameMonth: false } });
   const up = exerciseHeadline(['2026-09-12', '2026-11-17'], [72, 105], { metric: 'weight' });
   assert.equal(up.what, 'heaviest set, latest session');
-  assert.deepEqual(up.change, { direction: 'up', amount: 33, year: 2026, month: 9 });
+  assert.deepEqual(up.change, { direction: 'up', amount: 33, year: 2026, month: 9, day: 12, sameMonth: false });
   assert.equal(exerciseHeadline(['2026-10-01'], [900], { metric: 'volume' }).what, 'lifted, latest session');
 });
 
@@ -77,8 +77,12 @@ test('exerciseHeadline: gaps, one session, small changes and timed holds', () =>
   assert.equal(exerciseHeadline(['2026-10-01', '2026-10-08'], [null, undefined]), null);
   // Gaps are skipped: the first and last real numbers are compared.
   const g = exerciseHeadline(['2026-07-01', '2026-08-01', '2026-09-01', '2026-10-01'], [null, 60, null, 65]);
-  assert.deepEqual(g.change, { direction: 'up', amount: 5, year: 2026, month: 8 });
+  assert.deepEqual(g.change, { direction: 'up', amount: 5, year: 2026, month: 8, day: 1, sameMonth: false });
   assert.equal(exerciseHeadline(['2026-10-01'], [60]).change, null);
+  // Both sessions in one month: the card names the day, not "Nov 2026".
+  const nov = exerciseHeadline(['2026-11-08', '2026-11-25'], [34.8, 25.4]).change;
+  assert.equal(nov.sameMonth, true);
+  assert.equal(nov.day, 8);
   assert.equal(exerciseHeadline(['2026-10-01', '2026-10-08'], [60, 60.3]).change.direction, 'level');
   const timed = exerciseHeadline(['2026-10-01', '2026-11-16'], [600, 616], { isTimed: true });
   assert.equal(timed.unit, '');

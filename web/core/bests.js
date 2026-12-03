@@ -80,8 +80,9 @@ export function sortBests(rows, by = 'recent') {
  * The exercise card's headline: the latest value in the range, what it measures, and how it moved
  * since the first session shown. labels are "YYYY-MM-DD" days, values the chart's numbers (gaps
  * allowed). Returns null with nothing to show; change is null with a single session, else
- * { direction: 'up' | 'down' | 'level', amount, year, month } (month 1-12, amount unsigned; under
- * half a unit is level, since the card shows whole numbers).
+ * { direction: 'up' | 'down' | 'level', amount, year, month, day, sameMonth } (month 1-12, amount
+ * unsigned; under half a unit is level, since the card shows whole numbers). sameMonth is true when the
+ * first and latest sessions fall in one month, where "than in Nov 2026" says nothing and the day reads better.
  */
 export function exerciseHeadline(labels, values, { metric = 'data', isTimed = false } = {}) {
   const shown = values.map((v, i) => [labels[i], v])
@@ -92,11 +93,13 @@ export function exerciseHeadline(labels, values, { metric = 'data', isTimed = fa
   const what = metric === 'volume' ? 'lifted, latest session' : metric === 'weight' ? 'heaviest set, latest session'
     : isTimed ? 'score, latest session' : 'estimated max, latest session';
   const unit = isTimed && metric !== 'weight' ? '' : 'kg';
-  const [year, month] = String(firstDay).split('-').map(Number);
+  const [year, month, day] = String(firstDay).split('-').map(Number);
+  const lastDay = String(shown[shown.length - 1][0]);
   let change = null;
   if (shown.length > 1 && month >= 1 && month <= 12) {
     const diff = value - Number(first);
-    change = { direction: Math.abs(diff) < 0.5 ? 'level' : diff < 0 ? 'down' : 'up', amount: Math.abs(diff), year, month };
+    change = { direction: Math.abs(diff) < 0.5 ? 'level' : diff < 0 ? 'down' : 'up', amount: Math.abs(diff), year, month, day,
+      sameMonth: lastDay.slice(0, 7) === String(firstDay).slice(0, 7) };
   }
   return { value, unit, what, change };
 }
