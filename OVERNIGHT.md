@@ -1640,3 +1640,7 @@ Settings and Stats (headline and end tag agree, tile lines).
 
 ### Waiting
 - Liftbook: sets saved before this fix from Retrieve's per-row "1, 1" marks (e.g. the demo's 25 Nov Chest-Supported Machine High Row 1 kg x 1) still count as personal bests. Clean them from the data, or have Personal bests skip 1 kg x 1 sets? Needs a decision on touching saved history.
+
+## design/plan-meta-wraps-cleanly
+- What: under a plan's title on Retrieve, the line "8 exercises · 20 sets · bodyweight 79.5 kg · Nothing logged yet" wrapped on the phone so the second line began with a lone "· Nothing logged yet". Each part now keeps its own "·" and never splits, so a wrapped line always starts with a word ("bodyweight 79.5 kg · Nothing logged yet").
+- Checked on the iPhone (Session 5 · Chest & Triceps). Note: the Mac's network address changed to 10.173.255.199, so phone checks now use that; the new address starts signed out, signed in again as the mock demo user through the mock server's /__signin page. sw.js rebuilt, 130 tests pass, diff check and marker grep clean.

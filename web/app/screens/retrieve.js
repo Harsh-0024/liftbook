@@ -145,14 +145,24 @@ function output(ctx, result, back, { kicker = '', number = '', name = '', fallba
   const ex = d.exercises || [];
   // A plan never logged said "No history yet" under every exercise: say it once, up here.
   const allFresh = ex.length > 1 && ex.every((e) => e.fresh);
-  const meta = `${result.exercises} exercise${result.exercises === 1 ? '' : 's'} · ${result.sets} set${result.sets === 1 ? '' : 's'}${d.bodyweight ? ` · bodyweight ${d.bodyweight}` : ''}${allFresh ? ' · Nothing logged yet' : ''}`;
+  const parts = [
+    `${result.exercises} exercise${result.exercises === 1 ? '' : 's'}`,
+    `${result.sets} set${result.sets === 1 ? '' : 's'}`,
+    d.bodyweight ? `bodyweight ${d.bodyweight}` : '',
+    allFresh ? 'Nothing logged yet' : '',
+  ].filter(Boolean);
+  // Each part keeps its "·" and never splits, so a wrapped line starts with a word, not "· Nothing logged yet".
+  const meta = parts.flatMap((part, i) => [
+    i ? ' ' : null,
+    h('span', { style: 'white-space:nowrap' }, i < parts.length - 1 ? `${part} ·` : part),
+  ]).filter(Boolean);
   return h('div', { class: 'rp' },
     h('header', { class: 'page-head' }, h('div', {},
       back ? h('a', { class: 'back', href: back, 'aria-label': 'Back' }, icon('back')) : null,
       kicker ? h('p', { class: 'rp-kicker' }, kicker) : null,
       h('h1', { class: 'sr' }, name || fallback || number || 'Workout'),
       title,
-      h('p', {}, meta))),
+      h('p', {}, ...meta))),
     h('section', { 'aria-label': 'Plan, with your best numbers under each exercise' },
       h('div', { class: 'group' }, ex.length ? ex.map((e) => h('div', { class: 'rp-row' },
         h('div', { class: 'rp-main' },
