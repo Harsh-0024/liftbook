@@ -1566,3 +1566,7 @@ Settings and Stats (headline and end tag agree, tile lines).
   names the day ("9 kg less than on 8 Nov") instead of the vague "than in Nov 2026". Across months it
   still says "than in Sep 2026". exerciseHeadline returns day and sameMonth; tests cover both.
 - Checks: git diff --check clean, no conflict markers, sw.js rebuilt, npm test 129 pass.
+
+## design/chart-axis-stops-at-start
+- What: the Stats "Overall strength" chart padded its scale past the Start line even when the line never went below it, so the 1-month view had a whole empty band from Start down to -10% (a third of the chart). A chart's Start line is now its bottom (or top) gridline when nothing goes past it, so the gridlines become Start, +5%, +10%, +15%, +20% and the line gets the room. Weight charts without a Start line keep their padding (web/core/axis.js, web/app/ui.js).
+- Test added in web/core/test/axis.test.js. Checked on the iPhone (Stats, 1M). sw.js rebuilt, npm test 130 pass, diff check and marker grep clean.
