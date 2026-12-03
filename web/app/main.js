@@ -31,7 +31,8 @@ let current = null; // the screen on show: {name, live}
 /* ---------------- routes ---------------- */
 
 const ROUTES = [
-  [/^$/, 'home', homeScreen, true],
+  // #/home is the Home tab's own name, so it opens Home rather than "Page not found".
+  [/^(?:home)?$/, 'home', homeScreen, true],
   [/^log$/, 'log', logScreen],
   [/^history$/, 'home', historyScreen, true],
   [/^workout\/(\d{4}-\d{2}-\d{2})$/, 'home', workoutScreen, true],
