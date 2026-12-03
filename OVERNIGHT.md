@@ -1591,3 +1591,7 @@ Settings and Stats (headline and end tag agree, tile lines).
 ## fix/select-beside-title
 - What: on All workouts (phone), Select sat alone on its own line, indented, with a gap above the search. The title block (back arrow + h1) took the full width; it now shrinks (flex: 1 1 0), so Select sits on the "40 workouts logged." line at the right edge again.
 - Checked on the iPhone. sw.js rebuilt, npm test 130 pass, diff check and marker grep clean.
+
+## design/rate-says-per-day
+- What: Stats → Rate showed a chart of bare percentages with no headline and no unit. It now leads with the current rate, like Strength does ("−0.4% a day, on average, right now", red when negative), and the note under the chart says it is the average change per day across every exercise (core/stats.js: "Improvement Rate (per day)").
+- Checked on the iPhone. sw.js rebuilt, npm test pass, diff check and marker grep clean.

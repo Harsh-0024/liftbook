@@ -300,6 +300,13 @@ export function statsScreen(ctx) {
         tile('New bests', String(view.newBests), `${view.newBests === 1 ? 'time' : 'times'}, ${view.rangeText}`, 'gold'),
         view.top ? tile('Most improved', view.top.text, view.top.name) : tile('Most improved', '–', 'nothing yet'));
     } else {
+      // Rate had a chart of bare percentages and no headline: say what the line is now, and per what.
+      const last = mode === 'rate' && overall.unit === 'percent' ? oValues[oValues.length - 1] : null;
+      if (last !== null && last !== undefined) {
+        hero = h('div', { class: 'hero' },
+          h('b', { class: last < 0 ? 'down' : '' }, pctText(last, 1)),
+          h('span', {}, 'a day, on average, right now'));
+      }
       chart = lineChart(oLabels.map(short), oValues, { unit: overall.unit === 'percent' && mode === 'rate' ? '%' : '',
         name: mode === 'rate' ? 'Overall rate of progress' : 'Overall consistency',
         say: overall.unit === 'percent' && mode === 'rate' ? (v) => pctText(v, 1) : null });
@@ -308,7 +315,7 @@ export function statsScreen(ctx) {
     let yearTabs = null;
     let foot = mode === 'index'
       ? 'All your lifts together, against where they were at the start. Exercises you stopped fade out after two months.'
-      : 'How fast your lifts are improving, on average.';
+      : 'How fast your lifts are changing: the average change per day across every exercise you train.';
     if (mode === 'consistency') {
       // Consistency: the days you trained, one calendar year at a time.
       const dayList = [...(overall.workout_days || [])].sort();
