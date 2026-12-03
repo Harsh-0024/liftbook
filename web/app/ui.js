@@ -258,9 +258,10 @@ export function lineChart(labels, values, { unit = '', base = null, tag = null, 
   // Charts live in the wide column (860px at most), so a computer's chart fills its card edge to edge.
   const W = Math.round(Math.max(300, Math.min(860, globalThis.innerWidth || 640) - 72));
   const H = W < 480 ? Math.round(height * 0.85) : height;
-  // Room on the right for the end tag: its pill is 8px off the last point and 8 + 7px a character wide,
+  // Room on the right for the end tag: its pill is 8px off the last point and 14 + 7px a character wide,
   // so a long one ("79.5 kg") no longer runs into the card's edge. Short tags keep the old 54px.
-  const tagW = tag ? 8 + String(tag).length * 7 : 0;
+  // (It was 8 + 7px a character: bold "+10%" filled the pill and its round ends touched the text.)
+  const tagW = tag ? 14 + String(tag).length * 7 : 0;
   const pad = { l: 46, r: tag ? Math.max(54, 8 + tagW + 4) : 14, t: 16, b: 28 };
   const pts = values.map((v, i) => [i, v]).filter(([, v]) => v !== null && v !== undefined && Number.isFinite(Number(v)));
   const svg = s('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart', role: 'img', 'aria-label': chartSummary(name, labels, pts, say || ((v) => `${fmtNum(v)}${unit}`)), style: `height:${H}px` });

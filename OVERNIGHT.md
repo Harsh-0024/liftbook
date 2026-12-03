@@ -1603,3 +1603,7 @@ Settings and Stats (headline and end tag agree, tile lines).
 ## fix/home-link-opens-home
 - What: `#/home` (the Home tab's own name, an easy link to type or bookmark) showed "Page not found". It now opens Home, with the Home tab lit; `#/` still works as before.
 - Checked on the iPhone. sw.js rebuilt, npm test 130 pass, diff check and marker grep clean.
+
+## design/chart-end-tag-breathes
+- What: the gold tag at the end of a chart line ("+10%" on Overall strength) was 8px + 7px a character wide, so the bold figure filled the pill and its round ends touched the text. It now gets 7px either side (14px + 7px a character); the chart's right margin, which already reserved 54px, holds it unchanged for short tags.
+- Checked on the iPhone (Stats, 1M). sw.js rebuilt, npm test 130 pass, diff check and marker grep clean.
