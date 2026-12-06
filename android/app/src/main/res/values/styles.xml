@@ -22,5 +22,7 @@
         <item name="android:background">@drawable/splash</item>
         <!-- Android 12+ draws its own splash: the app icon on black, like the app. -->
         <item name="windowSplashScreenBackground">#000000</item>
+        <!-- Its own full-size logo (1024px), so the splash is sharp: the launcher icon is too small to scale up. -->
+        <item name="windowSplashScreenAnimatedIcon">@drawable/splash_icon</item>
     </style>
 </resources>
