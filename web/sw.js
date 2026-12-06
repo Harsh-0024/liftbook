@@ -6,7 +6,7 @@
 // old one, takes over, and the old copy is removed.
 'use strict';
 
-const VERSION = '3a32fd5cefee';
+const VERSION = 'f35aecaca492';
 const FILES = [
   './',
   'app/data.js',

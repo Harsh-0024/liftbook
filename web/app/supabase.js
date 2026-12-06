@@ -55,7 +55,11 @@ export function createClient({ url, key, fetchFn = (...args) => globalThis.fetch
         body: body === undefined || body === null ? undefined : raw ? body : JSON.stringify(body),
       });
     } catch {
-      throw new ApiError(0, 'No connection right now. Your changes are kept on this device.');
+      // Online but no answer: the server is down or asleep, not the phone's connection.
+      const online = globalThis.navigator?.onLine !== false;
+      throw new ApiError(0, online
+        ? 'Can’t reach the Liftbook server right now. Try again in a few minutes. Your changes are kept on this device.'
+        : 'No connection right now. Your changes are kept on this device.');
     } finally {
       clearTimeout(timer);
     }
